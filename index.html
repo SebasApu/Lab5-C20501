@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tareitas</title>
+
+  <!-- Google Fonts (Bases CSS - Tipografías) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS: está en src/css/global.css -->
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+
+  <main class="app">
+    <header class="app-header">
+      <h1 class="app-title">Mis Tareas</h1>
+      <p class="app-subtitle">Pendientes: <span class="counter" id="counter">0</span></p>
+    </header>
+
+    <!-- Formulario para agregar tareas -->
+    <section class="task-form-section">
+      <form class="task-form" id="task-form">
+        <input
+          type="text"
+          class="task-input"
+          id="task-input"
+          placeholder="¿Qué tenés que hacer?"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn-add">Agregar</button>
+      </form>
+      <p class="error-message" id="error-message"></p>
+    </section>
+
+    <!-- Lista de tareas -->
+    <section class="task-list-section">
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty-message" id="empty-message">No hay tareas todavía. ¡Agregá la primera!</p>
+    </section>
+  </main>
+
+  <!-- Plantilla HTML para cada tarea (DOM - etiqueta <template>) -->
+  <template id="task-template">
+    <li class="task-item">
+      <label class="task-label">
+        <input type="checkbox" class="task-checkbox">
+        <span class="task-text"></span>
+      </label>
+      <button class="btn-delete" aria-label="Eliminar tarea">✕</button>
+    </li>
+  </template>
+
+  <!-- JavaScript: está en src/main.js (mismo nivel que index.html) -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>
